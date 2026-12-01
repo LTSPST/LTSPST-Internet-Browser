@@ -134,11 +134,11 @@
       justify-content: center;
       gap: 12px;
       margin-bottom: 40px;
-      flex-wrap: nowrap; /* Строго в одну строку */
+      flex-wrap: nowrap;
     }
     .screen-item {
-      flex: 1; /* Растягиваются равномерно */
-      max-width: 180px; /* Ограничение размера, чтобы не были гигантскими */
+      flex: 1;
+      max-width: 180px;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -159,7 +159,6 @@
       background: #070f1c;
     }
 
-    /* На мобилках чуть уменьшим отступы, но оставим в строку */
     @media (max-width: 600px) {
       .screens-grid { gap: 8px; }
       .screen-item { border-radius: 10px; }
@@ -241,27 +240,35 @@
     <h1 class="page-title">Internet Browser</h1>
     
     <!-- 2. ОПИСАНИЕ -->
-    <p class="page-subtitle">Приватный интернет-браузер для использования без страха за слежку</p>
+    <p class="page-subtitle">Приватный интернет-браузер для использования без страха за слежку. Проект разрабатывается полностью на телефоне.</p>
 
     <!-- 3. КНОПКА СКАЧАТЬ -->
-    <a href="#" id="mainDownloadBtn" class="download-btn" target="_blank">
+    <!-- Ссылка ведет на страницу последних релизов GitHub, так как прямой APK требует ручного обновления -->
+    <a href="https://github.com/LTSPST/LTSPST-Internet-Browser/releases" id="mainDownloadBtn" class="download-btn" target="_blank">
       <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
       Скачать APK
     </a>
 
     <!-- 4. СКРИНЫ -->
     <div class="screens-grid">
-      <div class="screen-item"><img src="screen1.png" alt="Скриншот 1" loading="lazy"></div>
-      <div class="screen-item"><img src="screen2.png" alt="Скриншот 2" loading="lazy"></div>
-      <div class="screen-item"><img src="screen3.png" alt="Скриншот 3" loading="lazy"></div>
+      <div class="screen-item"><img src="screen1.png" alt="Скриншот 1" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDE8L3RleHQ+PC9zdmc+';"></div>
+      <div class="screen-item"><img src="screen2.png" alt="Скриншот 2" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDI8L3RleHQ+PC9zdmc+';"></div>
+      <div class="screen-item"><img src="screen3.png" alt="Скриншот 3" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDM8L3RleHQ+PC9zdmc+';"></div>
     </div>
 
-    <!-- 5. ПОСЛЕДНИЕ ИЗМЕНЕНИЯ (ИЗ UPDATE.JSON) -->
+    <!-- 5. ПОСЛЕДНИЕ ИЗМЕНЕНИЯ (ИЗ СКРИНШОТОВ) -->
     <div class="version-box">
       <div class="version-head">
-        <span class="version-num">Версия: <span id="browserVersion">Загрузка...</span></span>
+        <span class="version-num">Последняя версия: b21.11.26_7.1.1</span>
+        <span style="font-size: 0.85rem; color: var(--muted);">21.11.2026</span>
       </div>
-      <div class="changelog" id="changelogText">Получение списка изменений...</div>
+      <div class="changelog">
+        <strong>Изменения в новой версии:</strong>
+        • Добавлены настройки (переключатель можно но ко всему браузеру не применяются, будет исправлено в следующей версии)<br>
+        • Изменены иконки в разделе Скачанные файлы, добавлены настройки в правом верхнем углу<br>
+        • Улучшена работа<br>
+        • Теперь при получении обновления будет приходить уведомление (скачивается файл update.json, проверяет версию, если версия не изменялась файл удаляется, если есть обновление, приходит уведомление)
+      </div>
     </div>
 
     <!-- 6. ИНФОРМАЦИЯ О ПЛАТФОРМЕ -->
@@ -291,7 +298,7 @@
   </footer>
 
   <!-- ПЛАВАЮЩАЯ КНОПКА -->
-  <a href="#" id="floatDownloadBtn" class="floating-download" target="_blank">
+  <a href="https://github.com/LTSPST/LTSPST-Internet-Browser/releases" id="floatDownloadBtn" class="floating-download" target="_blank">
     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
     Скачать APK
   </a>
@@ -319,35 +326,6 @@
         snowContainer.appendChild(flake);
       }
     })();
-
-    // ===== ЗАГРУЗКА UPDATE.JSON =====
-    async function loadUpdateInfo() {
-      const versionEl = document.getElementById('browserVersion');
-      const changelogEl = document.getElementById('changelogText');
-      const mainBtn = document.getElementById('mainDownloadBtn');
-      const floatBtn = document.getElementById('floatDownloadBtn');
-
-      try {
-        const response = await fetch('update.json');
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
-
-        versionEl.textContent = data.latest_version || 'Неизвестно';
-        changelogEl.textContent = data.changelog || 'Список изменений пуст.';
-
-        if (data.apk_url) {
-          mainBtn.href = data.apk_url;
-          floatBtn.href = data.apk_url;
-        }
-      } catch (error) {
-        console.error('Ошибка загрузки update.json:', error);
-        versionEl.textContent = 'Ошибка загрузки';
-        changelogEl.textContent = 'Не удалось получить данные об обновлении. Попробуйте позже.';
-        mainBtn.href = 'https://github.com/LTSPST/LTSPST-Internet-Browser/releases/latest';
-        floatBtn.href = 'https://github.com/LTSPST/LTSPST-Internet-Browser/releases/latest';
-      }
-    }
-    loadUpdateInfo();
 
     // ===== ПЛАВАЮЩАЯ КНОПКА ПРИ СКРОЛЛЕ =====
     const mainBtn = document.getElementById('mainDownloadBtn');
