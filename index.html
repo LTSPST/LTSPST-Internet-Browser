@@ -6,22 +6,32 @@
   <title>LTSPST Browser — Приватный интернет-браузер</title>
   <meta name="description" content="Приватный интернет-браузер для использования без страха за слежку. Скачать APK для Android.">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
       --bg: #050a14;
+      --bg-2: #070f1c;
       --card: #0b1424;
+      --card-hover: #0e1a2e;
       --border: rgba(80, 150, 255, 0.18);
+      --border-strong: rgba(80, 150, 255, 0.35);
       --text: #eef4ff;
       --muted: #9db4d6;
       --accent1: #2f7bff;
       --accent2: #46c2ff;
+      --accent3: #7fb4ff;
       --glow: rgba(47, 123, 255, 0.35);
+      --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
@@ -44,8 +54,8 @@
       -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
     }
     @keyframes gridShift {
-      0%   { filter: hue-rotate(0deg) brightness(1); }
-      50%  { filter: hue-rotate(20deg) brightness(1.2); }
+      0% { filter: hue-rotate(0deg) brightness(1); }
+      50% { filter: hue-rotate(20deg) brightness(1.2); }
       100% { filter: hue-rotate(-15deg) brightness(0.9); }
     }
 
@@ -81,88 +91,129 @@
       box-shadow: 0 4px 14px var(--glow);
     }
 
-    /* ================= ГИРЛЯНДА ================= */
-    .garland {
-      display: flex; justify-content: center; gap: 10px;
-      padding: 10px 16px 14px; overflow: hidden;
+    /* ================= ЁЛОЧНАЯ ГИРЛЯНДА ================= */
+    .garland-wrapper {
+      position: relative;
+      height: 80px;
+      overflow: hidden;
       border-bottom: 1px solid var(--border);
       background: linear-gradient(180deg, rgba(47, 123, 255, 0.06), transparent);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+    .garland-svg {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .garland-line {
+      fill: none;
+      stroke: rgba(80, 150, 255, 0.3);
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+    }
+    .bulbs-container {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 800px;
+      margin-top: 20px;
+      z-index: 2;
+    }
+    .bulb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .bulb-wire {
+      width: 2px; height: 15px;
+      background: rgba(80, 150, 255, 0.5);
+      margin-bottom: -2px;
     }
     .bulb {
-      width: 10px; height: 10px; border-radius: 50%;
+      width: 12px; height: 12px; border-radius: 50%;
       background: var(--accent2);
-      box-shadow: 0 0 10px 3px rgba(70, 194, 255, 0.75);
-      animation: blink 1.6s infinite ease-in-out;
-      flex-shrink: 0;
+      box-shadow: 0 0 12px 4px rgba(70, 194, 255, 0.8);
+      animation: blink 2s infinite ease-in-out;
     }
-    .bulb:nth-child(2n) { background: #7fb4ff; box-shadow: 0 0 10px 3px rgba(127, 180, 255, 0.7); animation-delay: 0.2s; }
-    .bulb:nth-child(3n) { background: #46c2ff; animation-delay: 0.4s; }
-    .bulb:nth-child(4n) { background: #b7d6ff; box-shadow: 0 0 10px 3px rgba(183, 214, 255, 0.7); animation-delay: 0.6s; }
-    .bulb:nth-child(5n) { animation-delay: 0.8s; }
-    .bulb:nth-child(7n) { animation-delay: 1s; }
+    .bulb:nth-child(2n) { background: #7fb4ff; box-shadow: 0 0 12px 4px rgba(127, 180, 255, 0.8); animation-delay: 0.3s; }
+    .bulb:nth-child(3n) { background: #46c2ff; animation-delay: 0.6s; }
+    .bulb:nth-child(4n) { background: #b7d6ff; box-shadow: 0 0 12px 4px rgba(183, 214, 255, 0.8); animation-delay: 0.9s; }
+    
     @keyframes blink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.35; transform: scale(0.82); }
+      0%, 100% { opacity: 1; transform: scale(1); box-shadow: 0 0 12px 4px rgba(70, 194, 255, 0.8); }
+      50% { opacity: 0.4; transform: scale(0.85); box-shadow: 0 0 4px 1px rgba(70, 194, 255, 0.3); }
     }
 
     /* ================= КОНТЕНТ ================= */
-    .container { max-width: 760px; width: 100%; margin: 0 auto; padding: 40px 18px; flex: 1; text-align: center; }
+    .container { max-width: 800px; width: 100%; margin: 0 auto; padding: 40px 18px; flex: 1; text-align: center; }
 
     .page-title {
-      font-size: 2.5rem; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 12px;
-      background: linear-gradient(90deg, var(--accent2), var(--accent1));
+      font-size: 2.8rem; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent1), var(--accent3));
       -webkit-background-clip: text; background-clip: text; color: transparent;
+      text-shadow: 0 0 40px rgba(47, 123, 255, 0.3);
     }
-    .page-subtitle { color: var(--muted); font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
+    .page-subtitle { color: var(--muted); font-size: 1.15rem; max-width: 650px; margin: 0 auto 30px; line-height: 1.7; }
 
     /* КНОПКА СКАЧАТЬ */
     .download-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 16px 40px; border-radius: 14px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 18px 48px; border-radius: 16px;
       background: linear-gradient(135deg, var(--accent1), var(--accent2));
-      color: #fff; font-weight: 800; font-size: 1.1rem; text-decoration: none;
-      box-shadow: 0 10px 30px rgba(47, 123, 255, 0.35);
+      color: #fff; font-weight: 800; font-size: 1.15rem; text-decoration: none;
+      box-shadow: 0 10px 30px rgba(47, 123, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
       transition: transform 0.2s, box-shadow 0.2s;
       margin-bottom: 40px;
+      border: 1px solid rgba(255,255,255,0.1);
     }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(47, 123, 255, 0.5); }
+    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(47, 123, 255, 0.5), inset 0 1px 0 rgba(255,255,255,0.3); }
     .download-btn svg { width: 24px; height: 24px; fill: currentColor; }
 
     /* ================= СКРИНЫ ================= */
     .screens-grid {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 40px;
-      flex-wrap: nowrap;
+      display: flex; justify-content: center; gap: 16px; margin-bottom: 50px; flex-wrap: nowrap;
     }
     .screen-item {
-      flex: 1;
-      max-width: 180px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #070f1c;
+      flex: 1; max-width: 180px; border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border); background: #070f1c;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
       transition: transform 0.25s, border-color 0.25s;
     }
-    .screen-item:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent1);
-    }
+    .screen-item:hover { transform: translateY(-5px); border-color: var(--accent1); }
     .screen-item img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 19.5;
-      object-fit: cover;
-      background: #070f1c;
+      display: block; width: 100%; height: auto; aspect-ratio: 9 / 19.5; object-fit: cover; background: #070f1c;
     }
 
-    @media (max-width: 600px) {
-      .screens-grid { gap: 8px; }
-      .screen-item { border-radius: 10px; }
+    /* ================= СЕКЦИИ ================= */
+    .section-title {
+      font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; text-align: left;
+      display: flex; align-items: center; gap: 10px;
     }
+    .section-title::after {
+      content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent);
+    }
+
+    /* СЕТКА ФИЧ */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px; margin-bottom: 50px; text-align: left;
+    }
+    .feature-card {
+      background: linear-gradient(145deg, #0b1424, #070f1c);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; transition: border-color 0.25s, transform 0.25s;
+    }
+    .feature-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .feature-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
 
     /* ================= ВЕРСИЯ / CHANGELOG ================= */
     .version-box {
@@ -172,11 +223,13 @@
     }
     .version-head { 
       display: flex; align-items: center; justify-content: space-between; 
-      flex-wrap: wrap; gap: 8px; margin-bottom: 12px; 
-      border-bottom: 1px solid var(--border); padding-bottom: 12px; 
+      flex-wrap: wrap; gap: 8px; margin-bottom: 16px; 
+      border-bottom: 1px solid var(--border); padding-bottom: 16px; 
     }
-    .version-num { font-weight: 800; font-size: 1.15rem; color: var(--accent2); }
-    .changelog { color: var(--muted); font-size: 0.95rem; white-space: pre-line; line-height: 1.6; }
+    .version-num { font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem; color: var(--accent2); background: rgba(70, 194, 255, 0.1); padding: 4px 10px; border-radius: 6px; }
+    .version-date { font-size: 0.9rem; color: var(--muted); }
+    .changelog { color: var(--muted); font-size: 0.95rem; white-space: pre-line; line-height: 1.7; }
+    .changelog strong { color: var(--text); display: block; margin-bottom: 8px; }
 
     /* ================= ПЛАТФОРМА ================= */
     .platform-grid {
@@ -187,8 +240,10 @@
       background: linear-gradient(145deg, #0b1424, #070f1c);
       border: 1px solid var(--border); border-radius: 14px;
       padding: 16px 18px; text-align: center;
+      transition: border-color 0.2s;
     }
-    .platform-item .icon { font-size: 1.5rem; margin-bottom: 6px; }
+    .platform-item:hover { border-color: var(--border-strong); }
+    .platform-item .icon { font-size: 1.6rem; margin-bottom: 8px; }
     .platform-item .label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
     .platform-item .value { font-weight: 800; font-size: 1rem; color: var(--text); }
 
@@ -196,7 +251,7 @@
     .floating-download {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(120px);
       z-index: 200; display: flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 14px 28px; border-radius: 50px;
+      padding: 14px 32px; border-radius: 50px;
       background: linear-gradient(135deg, var(--accent1), var(--accent2));
       color: #fff; font-weight: 800; font-size: 1rem; text-decoration: none;
       box-shadow: 0 10px 30px rgba(47, 123, 255, 0.5);
@@ -222,56 +277,120 @@
     </a>
   </header>
 
-  <!-- ГИРЛЯНДА -->
-  <div class="garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <!-- ЁЛОЧНАЯ ГИРЛЯНДА -->
+  <div class="garland-wrapper" aria-hidden="true">
+    <svg class="garland-svg" viewBox="0 0 800 80" preserveAspectRatio="none">
+      <path class="garland-line" d="M -10,10 Q 200,80 400,40 T 810,10" />
+      <path class="garland-line" d="M -10,20 Q 200,90 400,50 T 810,20" opacity="0.4" />
+    </svg>
+    <div class="bulbs-container">
+      <!-- Генерация через JS -->
+    </div>
   </div>
 
   <div class="container">
     
-    <!-- 1. ЗАГОЛОВОК -->
-    <h1 class="page-title">Internet Browser</h1>
-    
-    <!-- 2. ОПИСАНИЕ -->
-    <p class="page-subtitle">Приватный интернет-браузер для использования без страха за слежку. Проект разрабатывается полностью на телефоне.</p>
+    <h1 class="page-title">LTSPST Browser</h1>
+    <p class="page-subtitle">Приватный интернет-браузер для использования без страха за слежку. Полный контроль над данными, гибкая настройка интерфейса и регулярные обновления. Проект разрабатывается полностью на телефоне.</p>
 
-    <!-- 3. КНОПКА СКАЧАТЬ -->
-    <!-- Ссылка ведет на страницу последних релизов GitHub, так как прямой APK требует ручного обновления -->
-    <a href="https://github.com/LTSPST/LTSPST-Internet-Browser/releases" id="mainDownloadBtn" class="download-btn" target="_blank">
+    <a href="#" id="mainDownloadBtn" class="download-btn">
       <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-      Скачать APK
+      <span>Скачать APK</span>
     </a>
 
-    <!-- 4. СКРИНЫ -->
+    <!-- 3 СКРИНА -->
     <div class="screens-grid">
       <div class="screen-item"><img src="screen1.png" alt="Скриншот 1" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDE8L3RleHQ+PC9zdmc+';"></div>
       <div class="screen-item"><img src="screen2.png" alt="Скриншот 2" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDI8L3RleHQ+PC9zdmc+';"></div>
       <div class="screen-item"><img src="screen3.png" alt="Скриншот 3" loading="lazy" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMwNzBmMWMiPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmaWxsPSIjOWRiNGQ2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U2NyZWVuIDM8L3RleHQ+PC9zdmc+';"></div>
     </div>
 
-    <!-- 5. ПОСЛЕДНИЕ ИЗМЕНЕНИЯ (ИЗ СКРИНШОТОВ) -->
-    <div class="version-box">
-      <div class="version-head">
-        <span class="version-num">Последняя версия: b21.11.26_7.1.1</span>
-        <span style="font-size: 0.85rem; color: var(--muted);">21.11.2026</span>
+    <!-- ВОЗМОЖНОСТИ (НА ОСНОВЕ СКРИНОВ) -->
+    <h2 class="section-title">🛡️ Приватность и безопасность</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🕵️</span>
+        <h3>Режим Инкогнито</h3>
+        <p>Изолированные вкладки без сохранения истории. Опция автоматической очистки данных при выходе.</p>
       </div>
-      <div class="changelog">
-        <strong>Изменения в новой версии:</strong>
-        • Добавлены настройки (переключатель можно но ко всему браузеру не применяются, будет исправлено в следующей версии)<br>
-        • Изменены иконки в разделе Скачанные файлы, добавлены настройки в правом верхнем углу<br>
-        • Улучшена работа<br>
-        • Теперь при получении обновления будет приходить уведомление (скачивается файл update.json, проверяет версию, если версия не изменялась файл удаляется, если есть обновление, приходит уведомление)
+      <div class="feature-card">
+        <span class="feature-icon">🚫</span>
+        <h3>Встроенный AdBlock</h3>
+        <p>Блокировка рекламы и сторонних Cookie на уровне браузера для чистого и быстрого серфинга.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🛑</span>
+        <h3>Do Not Track</h3>
+        <p>Отправка сигнала DNT на сайты для защиты от сбора статистики и отслеживания.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔐</span>
+        <h3>Защита паролей</h3>
+        <p>Требование биометрии (отпечаток/лицо) для доступа к сохраненным паролям.</p>
       </div>
     </div>
 
-    <!-- 6. ИНФОРМАЦИЯ О ПЛАТФОРМЕ -->
+    <h2 class="section-title">🎨 Кастомизация и темы</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">🌈</span>
+        <h3>Material You</h3>
+        <p>Поддержка динамических цветов из обоев (Android 12+). Выбор акцентных цветов.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌓</span>
+        <h3>Темы AMOLED</h3>
+        <p>Классика, AMOLED (глубокий черный) и Минимализм. Темная тема для веб-сайтов.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🖼️</span>
+        <h3>Фон новой вкладки</h3>
+        <p>Стандартный фон или градиенты на выбор. Регулировка скругления углов интерфейса.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔎</span>
+        <h3>Настройка поиска</h3>
+        <p>Смена поисковой системы (Яндекс по умолчанию), отключение подсказок, кнопка «Домик».</p>
+      </div>
+    </div>
+
+    <h2 class="section-title">📥 Загрузки и управление</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📶</span>
+        <h3>Только Wi-Fi</h3>
+        <p>Приостановка загрузок в мобильной сети. Одновременная загрузка до 3-х файлов.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📂</span>
+        <h3>Гибкий менеджер</h3>
+        <p>Выбор папки сохранения, автозапуск после скачивания, показ всех файлов из папки Download.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🖥️</span>
+        <h3>Версия для ПК</h3>
+        <p>Режим отображения полной версии сайтов прямо на мобильном устройстве.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📰</span>
+        <h3>Стартовая страница</h3>
+        <p>Быстрые ссылки (Google, YouTube, VK) и блок новостей для удобного старта.</p>
+      </div>
+    </div>
+
+    <!-- ЧТО НОВОГО -->
+    <h2 class="section-title">🚀 Последнее обновление</h2>
+    <div class="version-box" id="changelogBox">
+      <div class="version-head">
+        <span class="version-num" id="verNum">Загрузка...</span>
+        <span class="version-date" id="verDate">...</span>
+      </div>
+      <div class="changelog" id="changelogText">
+        Проверка обновлений...
+      </div>
+    </div>
+
+    <h2 class="section-title">⚙️ Платформа</h2>
     <div class="platform-grid">
       <div class="platform-item">
         <div class="icon">🤖</div>
@@ -292,13 +411,12 @@
 
   </div>
 
-  <!-- 7. ФУТЕР -->
   <footer>
     @2026 | Проект LTSPST | Официальный сайт
   </footer>
 
   <!-- ПЛАВАЮЩАЯ КНОПКА -->
-  <a href="https://github.com/LTSPST/LTSPST-Internet-Browser/releases" id="floatDownloadBtn" class="floating-download" target="_blank">
+  <a href="#" id="floatDownloadBtn" class="floating-download">
     <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
     Скачать APK
   </a>
@@ -327,6 +445,36 @@
       }
     })();
 
+    // ===== ГЕНЕРАЦИЯ ЁЛОЧНОЙ ГИРЛЯНДЫ =====
+    (function createGarland() {
+      const container = document.querySelector('.bulbs-container');
+      const bulbCount = 15;
+      for (let i = 0; i < bulbCount; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'bulb-wrap';
+        
+        // Вычисляем высоту провисания (парабола)
+        const t = i / (bulbCount - 1); // 0..1
+        const sag = Math.sin(t * Math.PI) * 20; // Максимум 20px провисания в центре
+        
+        wrap.style.transform = `translateY(${sag}px)`;
+
+        const wire = document.createElement('div');
+        wire.className = 'bulb-wire';
+        wire.style.height = (15 + sag) + 'px';
+
+        const bulb = document.createElement('div');
+        bulb.className = 'bulb';
+        
+        // Случайная задержка анимации
+        bulb.style.animationDelay = (Math.random() * 1.5) + 's';
+
+        wrap.appendChild(wire);
+        wrap.appendChild(bulb);
+        container.appendChild(wrap);
+      }
+    })();
+
     // ===== ПЛАВАЮЩАЯ КНОПКА ПРИ СКРОЛЛЕ =====
     const mainBtn = document.getElementById('mainDownloadBtn');
     const floatBtn = document.getElementById('floatDownloadBtn');
@@ -342,6 +490,40 @@
     }, { threshold: 0 });
 
     observer.observe(mainBtn);
+
+    // ===== ЗАГРУЗКА ДАННЫХ ИЗ update.json =====
+    const UPDATE_JSON_URL = 'https://ltspst.github.io/LTSPST-Internet-Browser/update.json';
+    const FALLBACK_APK_URL = 'https://github.com/LTSPST/LTSPST-Internet-Browser/releases';
+
+    async function fetchUpdateData() {
+      try {
+        const response = await fetch(UPDATE_JSON_URL);
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+        
+        // Обновляем версию и changelog
+        document.getElementById('verNum').textContent = data.latest_version || 'Неизвестно';
+        document.getElementById('verDate').textContent = 'Обновление доступно';
+        document.getElementById('changelogText').innerHTML = '<strong>Изменения:</strong><br>' + (data.changelog ? data.changelog.replace(/\n/g, '<br>') : 'Нет данных.');
+        
+        // Устанавливаем ссылки на кнопки
+        const url = data.apk_url || FALLBACK_APK_URL;
+        mainBtn.href = url;
+        floatBtn.href = url;
+
+      } catch (error) {
+        console.warn('Не удалось загрузить update.json, используем фоллбэк:', error);
+        // Фоллбэк
+        document.getElementById('verNum').textContent = 'b21.11.26_7.1.1';
+        document.getElementById('verDate').textContent = '21.11.2026';
+        document.getElementById('changelogText').innerHTML = '<strong>Изменения:</strong><br>• Добавлены настройки браузера.<br>• Обновлены иконки и настройки менеджера загрузок.<br>• Улучшена работа браузера.<br>• Добавлены уведомления о доступных обновлениях.';
+        mainBtn.href = FALLBACK_APK_URL;
+        floatBtn.href = FALLBACK_APK_URL;
+      }
+    }
+
+    // Запускаем при загрузке
+    fetchUpdateData();
   </script>
 </body>
 </html>
